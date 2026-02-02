@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Card</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: #ffe6e6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .card {
+        background: #fff0f5;
+        border: 2px solid #ff66a3;
+        border-radius: 20px;
+        width: 400px;
+        padding: 40px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        z-index: 5;
+    }
+
+    .main-heart {
+        width: 100px;
+        height: 90px;
+        background: red;
+        position: relative;
+        margin: 0 auto 20px auto;
+        transform: rotate(-45deg);
+        animation: pulse 1s infinite;
+    }
+
+    .main-heart::before,
+    .main-heart::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 90px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .main-heart::before { top: -50px; left: 0; }
+    .main-heart::after { top: 0; left: 50px; }
+
+    @keyframes pulse {
+        0% { transform: rotate(-45deg) scale(1); }
+        50% { transform: rotate(-45deg) scale(1.2); }
+        100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    h1 {
+        color: #ff1a75;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    p {
+        color: #b30059;
+        font-size: 18px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .signature {
+        margin-top: 20px;
+        font-style: italic;
+        color: #ff3385;
+        opacity: 1;
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 5;
+        position: relative;
+    }
+
+    .yes {
+        background-color: #ff4da6;
+        color: white;
+    }
+
+    .no {
+        background-color: #ffcccc;
+        color: #990033;
+    }
+
+    /* Floating hearts animation */
+    .floating-heart {
+        position: absolute;
+        width: 20px;
+        height: 18px;
+        background: red;
+        transform: rotate(-45deg);
+        animation: floatUp linear infinite;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 18px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .floating-heart::before { top: -10px; left: 0; }
+    .floating-heart::after { top: 0; left: 10px; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 1; }
+        100% { transform: translateY(-500px) rotate(-45deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Fade-in animation for sad messages */
+    .fade {
+        opacity: 0;
+        animation: fadeIn 0.5s forwards;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    /* Bouncing & spinning heartbreak hearts */
+    .bouncing-heart, .exploding-heart {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: red;
+        transform: rotate(-45deg);
+        z-index: 10;
+    }
+
+    .bouncing-heart::before, .exploding-heart::before,
+    .bouncing-heart::after, .exploding-heart::after {
+        content: "";
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .bouncing-heart::before, .exploding-heart::before { top: -7.5px; left: 0; }
+    .bouncing-heart::after, .exploding-heart::after { top: 0; left: 7.5px; }
+
+    @keyframes bounce-spin {
+        0% { transform: translate(0,0) rotate(0deg) scale(0.8); opacity: 1; }
+        25% { transform: translate(calc(var(--x)/2), calc(var(--y)/2)) rotate(90deg) scale(1.1); }
+        50% { transform: translate(var(--x), var(--y)) rotate(180deg) scale(1.2); opacity: 1; }
+        75% { transform: translate(calc(var(--x)*0.8), calc(var(--y)*0.8)) rotate(270deg) scale(1.1); }
+        100% { transform: translate(var(--x), var(--y)) rotate(360deg) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes explode {
+        0% { transform: translate(0,0) rotate(0deg) scale(0.5); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) rotate(360deg) scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <div class="main-heart"></div>
+        <h1>Will you be my Valentine?</h1>
+        <p>Choose wisely 💖</p>
+        <button class="yes" id="yesBtn" onclick="answerYes()">Yes 💘</button>
+        <button class="no" id="noBtn" onclick="answerNo()">No 💔</button>
+        <div class="signature" id="message"></div>
+    </div>
+
+    <!-- Floating hearts -->
+    <div class="floating-heart" style="left: 20%; animation-duration: 6s;"></div>
+    <div class="floating-heart" style="left: 40%; animation-duration: 8s;"></div>
+    <div class="floating-heart" style="left: 60%; animation-duration: 7s;"></div>
+    <div class="floating-heart" style="left: 80%; animation-duration: 5s;"></div>
+    <div class="floating-heart" style="left: 30%; animation-duration: 9s;"></div>
+
+<script>
+    let noClicks = 0;
+
+    const sadMessages = [
+        "BABE 😢",
+        "My heart feels sad 💔",
+        "But I love you 😢",
+        "Please say yes 💖",
+        "I'm getting lonely 💔",
+        "WHY 😭",
+        "My heart is cracking 💔",
+        "Come on, just one yes! 😢",
+        "I didn't know you hated me 😔",
+        "I wonder what you'll choose now 💔"
+    ];
+
+    function answerYes() {
+        const message = document.getElementById('message');
+        message.classList.remove("fade");
+        void message.offsetWidth;
+        message.classList.add("fade");
+
+        if (noClicks >= 10) {
+            message.innerText = "You only choose this because it's the only choice 😢";
+        } else if (noClicks < 9) {
+            // Explode hearts if yes clicked before 9 No clicks
+            explodeHearts(50);
+            message.innerText = "Yay! 💖 I love you princess! 💘";
+        } else {
+            message.innerText = "Yay! 💖 I knew you'd say yes! 💘";
+        }
+    }
+
+    function answerNo() {
+        const message = document.getElementById('message');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        // Increase Yes button size
+        let currentWidth = yesBtn.offsetWidth;
+        let currentHeight = yesBtn.offsetHeight;
+        yesBtn.style.width = (currentWidth + 10) + "px";
+        yesBtn.style.height = (currentHeight + 5) + "px";
+
+        // Increment No click count
+        noClicks++;
+
+        // Show sad message with fade
+        message.classList.remove("fade");
+        void message.offsetWidth;
+        message.classList.add("fade");
+
+        if (noClicks <= 10) {
+            message.innerText = sadMessages[noClicks - 1];
+        }
+
+        // After 10 clicks, hide the No button
+        if (noClicks >= 10) {
+            noBtn.style.display = "none";
+        }
+
+        // Create bouncing & spinning heartbreak hearts
+        for (let i = 0; i < 3; i++) {
+            createBouncingHeart();
+        }
+    }
+
+    function createBouncingHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('bouncing-heart');
+
+        const x = (Math.random() - 0.5) * 200 + 'px';
+        const y = -(Math.random() * 150 + 50) + 'px';
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        heart.style.animation = "bounce-spin 0.8s ease-out forwards";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 800);
+    }
+
+    function explodeHearts(count) {
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('exploding-heart');
+
+            const x = (Math.random() - 0.5) * window.innerWidth + 'px';
+            const y = (Math.random() - 0.5) * window.innerHeight + 'px';
+            heart.style.setProperty('--x', x);
+            heart.style.setProperty('--y', y);
+
+            heart.style.animation = "explode 1.2s forwards";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 1200);
+        }
+    }
+</script>
+</body>
+</html>
